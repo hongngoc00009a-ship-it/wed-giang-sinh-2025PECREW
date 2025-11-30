@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Thư Giáng Sinh - CLB P.E.CREW</title>
+
+<style>
+  body{
+    margin:0;
+    font-family:"Times New Roman",serif;
+    background: radial-gradient(circle at 40% 20%, #264b7a 0%, #14263d 60%, #000 100%);
+    color:#fff;
+    overflow-x:hidden;
+  }
+
+  .stage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:40px 20px;
+    position:relative;
+  }
+
+  /* ❄ Snow */
+  .snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:30;
+  }
+
+  .flake{
+    position:absolute;
+    top:-10px;
+    color:#fff;
+    opacity:0.9;
+    font-size:18px;
+    animation:fall linear forwards;
+    text-shadow:0 0 8px rgba(255,255,255,0.8);
+  }
+
+  @keyframes fall{
+    0%{ transform:translateY(-10vh); }
+    100%{ transform:translateY(110vh) translateX(var(--drift)); }
+  }
+
+  /* ✉ Envelope */
+  .envelope-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    position:relative;
+    z-index:5;
+  }
+
+  .envelope{
+    width:360px;
+    height:210px;
+    background:#fff3cf;
+    border-radius:12px;
+    position:relative;
+    box-shadow:0 12px 30px rgba(0,0,0,0.55);
+    cursor:pointer;
+    transition:transform .6s ease;
+  }
+
+  .flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:62%;
+    background:linear-gradient(180deg,#ffe7b3,#ffcf6b);
+    clip-path:polygon(0 0,100% 0,50% 70%);
+    transition:transform .8s ease;
+  }
+
+  .envelope.open .flap{
+    transform:translateY(-62%) rotateX(180deg);
+  }
+
+  /* 💌 Letter */
+  .letter{
+    width:380px;
+    max-width:92vw;
+    background:#ffffffe6;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.55);
+    position:absolute;
+    top:160px;
+    opacity:0;
+    transform:translateY(0);
+    transition:opacity .7s ease, transform .7s ease;
+    color:#222;
+    z-index:1;
+  }
+
+  .letter.show{
+    opacity:1;
+    transform:translateY(-150px);
+  }
+
+  .letter h1{
+    text-align:center;
+    font-size:26px;
+    color:#b88a2f;
+    margin-top:0;
+  }
+
+  .letter p{
+    font-size:17px;
+    line-height:1.55;
+  }
+
+  .signature{
+    text-align:right;
+    font-weight:bold;
+    color:#6b4a15;
+    margin-top:20px;
+  }
+
+  .hint{
+    font-size:15px;
+    color:#ffda75;
+    text-shadow:0 0 8px rgba(255,215,120,0.8);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="stage">
+  <div class="envelope-wrap">
+
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+    </div>
+
+    <div class="letter" id="letter">
+      <h1>🎄 MERRY CHRISTMAS 🎄<br>CLB P.E.CREW</h1>
+
+      <p>Kính gửi Thầy Cô bộ môn <strong>Kinh tế ngành Truyền thông - Tổ chức sự kiện</strong>,</p>
+
+      <p>Nhân dịp Giáng Sinh, CLB <strong>P.E.CREW</strong> xin gửi đến Thầy Cô lời chúc ấm áp và chân thành nhất.</p>
+
+      <p>
+        Chúc Thầy Cô luôn mạnh khỏe, hạnh phúc và tràn đầy cảm hứng trong hành trình giảng dạy.
+        Chúng em hy vọng mùa Giáng Sinh sẽ đem đến cho Thầy Cô bình an, niềm vui và nguồn động lực mới trong việc lan tỏa tri thức.
+      </p>
+
+      <p><strong>🌟 Ấm áp – Bình an – Tràn đầy yêu thương 🌟</strong></p>
+
+      <div class="signature">
+        Thân mến,<br>
+        <strong>CLB P.E.CREW</strong>
+      </div>
+    </div>
+
+    <div class="hint">Nhấp vào phong bì để mở thư</div>
+  </div>
+</div>
+
+<script>
+/* ✉ Mở thư */
+const env = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+
+env.addEventListener("click", () => {
+  env.classList.toggle("open");
+  letter.classList.toggle("show");
+});
+
+/* ❄ Snow */
+const snow = document.getElementById("snow");
+
+function createFlake(){
+  const f = document.createElement("div");
+  f.className = "flake";
+  f.textContent = "❄";
+  f.style.fontSize = (Math.random()*14 + 10) + "px";
+  f.style.left = Math.random()*100 + "vw";
+  f.style.setProperty("--drift", (Math.random()*40 - 20) + "px");
+  const time = Math.random()*6 + 5;
+  f.style.animationDuration = time + "s";
+  snow.appendChild(f);
+  setTimeout(()=>f.remove(), time*1000);
+}
+
+setInterval(()=>{for(let i=0;i<3;i++) createFlake()}, 280);
+for(let i=0;i<20;i++) createFlake();
+</script>
+
+</body>
+</html>
